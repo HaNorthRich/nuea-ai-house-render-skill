@@ -3,7 +3,7 @@
 มี git tag ตั้งแต่ v1.1.0 (`v1.1.0`, `v1.2.0`, …) · คอร์สหรือคลิปที่อยากให้ผลตรงกันเสมอ ให้ clone
 เวอร์ชันที่ระบุ เช่น `git clone --branch v1.2.0 https://github.com/HaNorthRich/nuea-ai-house-render-skill.git`
 
-## 1.3.0 — ยังไม่ปล่อย (ร่าง 24 พ.ย. 2569)
+## 1.3.0 — 30 พ.ย. 2569
 
 ทาง Higgsfield และขั้นสรุปบ้าน (ทำงานต่อกับ Skill อื่นของ nuea.ai)
 
