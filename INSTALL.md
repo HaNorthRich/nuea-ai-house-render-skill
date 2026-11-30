@@ -94,13 +94,19 @@ uvx mcp-for-blender@2.2.4 install-addon && claude mcp add --scope user blender "
 
 ## 5. Image route
 
-Ask the user which route they want; both can be added later.
+Ask the user which route they want; the others can be added later.
+
+- **Higgsfield (paid, automatic; the nuea.ai course route):** they need a Higgsfield plan (Starter is enough for one
+  house; the sign-up link is in README.md). Higgsfield connects as a **connector in claude.ai** (Settings →
+  Connectors → Higgsfield → sign in with their account), not with `claude mcp add`: the user does this in the
+  browser. The tools then show up in Claude Code signed in to the same account. Never enter card details for them.
 
 - **Kling (paid, automatic):** they need a Kling paid plan. Register Kling's official MCP:
   `claude mcp add --transport http --scope user klingai https://kling.ai/mcp`. Logging in is step 7.
 - **Google Flow (free daily quota, by hand):** nothing to install; they need a Google account (18+).
 
-- **Check:** the route is noted, and `claude mcp list` shows `klingai` if they chose Kling.
+- **Check:** the route is noted; `claude mcp list` shows `klingai` if they chose Kling; for Higgsfield, after the
+  restart in step 7 the `balance` tool answers with their plan and credits.
 
 ## 6. Proof that it works (about 1 minute, no AI credits)
 
@@ -118,7 +124,8 @@ OUT="$HOME/nuea_render_sample" && SK="$HOME/.claude/skills/nuea-ai-house-render"
 1. If Blender MCP was added: in Blender, **Edit → Preferences → Add-ons**, enable **MCP for Blender**, press **N** in
    the 3D viewport → **MCP for Blender** tab → **Start MCP Server**.
 2. Quit Claude Code (or Codex) completely and open it again: skills and MCP servers load when a session starts.
-3. If Kling was added: type `/mcp` → **klingai** → **Authenticate**, and log in to Kling.
+3. If Kling was added: type `/mcp` → **klingai** → **Authenticate**, and log in to Kling. If Higgsfield was chosen:
+   add the connector in claude.ai as in step 5, then ask Claude `เช็กเครดิต Higgsfield ของผม` (no credits are spent).
 4. Then try: `ทำภาพบ้านหลังนี้ให้สมจริง จัดมุมกล้องแบบภาพ Pinterest ทุกห้อง <path ของไฟล์ .blend>`.
 
 **Done when** the user has the steps above and every check in steps 0–6 passed (step 4/5 may be skipped by choice).

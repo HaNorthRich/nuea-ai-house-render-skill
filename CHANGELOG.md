@@ -3,6 +3,25 @@
 มี git tag ตั้งแต่ v1.1.0 (`v1.1.0`, `v1.2.0`, …) · คอร์สหรือคลิปที่อยากให้ผลตรงกันเสมอ ให้ clone
 เวอร์ชันที่ระบุ เช่น `git clone --branch v1.2.0 https://github.com/HaNorthRich/nuea-ai-house-render-skill.git`
 
+## 1.3.0 — ยังไม่ปล่อย (ร่าง 24 พ.ย. 2569)
+
+ทาง Higgsfield และขั้นสรุปบ้าน (ทำงานต่อกับ Skill อื่นของ nuea.ai)
+
+- **ทางทำภาพใหม่ Higgsfield ผ่าน MCP**
+  - `references/route-higgsfield.md`: ต่อแบบ connector ของ claude.ai และใช้แพ็กเกจ Starter
+  - เช็กเครดิตด้วย `balance` และตัวประเมินราคาก่อนทุกชุด ห้ามตั้ง `use_unlim` เอง
+  - ภาพใช้ Nano Banana Pro 2K คลิปใช้ Seedance 2.0 Mini 720p
+  - ภาพหน้าบ้านใช้ clay + swatch ผ่าน GPT Image 2.6
+  - ยังไม่ได้ลองทั้งหลัง ตัวเลขเครดิตเป็นค่าประเมิน
+- **ขั้นที่ 8 (ขั้นสุดท้ายของชุด):** `scripts/house_summary.py` ทำรายการไฟล์ของบ้านตามชนิด แล้วเขียน `สรุปบ้าน.md`
+  - ไม่ย้ายหรือลบไฟล์เอง
+  - มี `--selftest`
+- **SKILL.md หัวข้อ nuea.ai workflow**
+  - ขั้น 0: อ่านสมุดงาน `nuea-house.json`
+  - ✂ /clear หลังขั้น 3 และขั้น 5
+  - ตัวตรวจ Skill ตอนจบงาน (`scripts/nuea_state.py` ไฟล์เดียวกันทุก Skill ของชุด)
+- README ตารางทางทำภาพเพิ่มเป็น 3 ทาง · INSTALL ขั้นที่ 5 และ 7 เพิ่ม Higgsfield · AGENTS.md เพิ่ม Higgsfield
+
 ## 1.2.0 — 16 พ.ย. 2569
 
 ขั้นเสริมในขั้นที่ 4: swatch วัสดุจริง สำหรับผิวที่ยังดูเป็น CG หรือต้องเป็นสินค้าตัวจริง
