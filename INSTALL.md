@@ -87,10 +87,10 @@ The scripts run headless without it; with it, Claude can look at the scene live 
 Otherwise ask, then (needs `uvx`: macOS `brew install uv`, others https://docs.astral.sh/uv/):
 
 ```bash
-uvx mcp-for-blender@2.2.4 install-addon && claude mcp add --scope user blender "$(command -v uvx)" mcp-for-blender@2.2.4
+uvx mcp-for-blender@2.5.0 install-addon && claude mcp add --scope user blender "$(command -v uvx)" mcp-for-blender@2.5.0
 ```
 
-- **Check:** `claude mcp list` lists `blender` running `mcp-for-blender@2.2.4`, or the user chose to skip it.
+- **Check:** `claude mcp list` lists `blender` running `mcp-for-blender@2.5.0`, or the user chose to skip it.
 
 ## 5. Image route
 
