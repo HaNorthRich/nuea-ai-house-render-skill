@@ -61,7 +61,7 @@ Skill ปั้นบ้านของช่อง nuea.ai ซ่อน**ลา
    - **ปิด Claude Code ให้สนิทแล้วเปิดใหม่** เพราะ Skill จะโหลดตอนเปิด session ใหม่เท่านั้นครับ
    - ถ้าเลือก Kling: พิมพ์ `/mcp` → **klingai** → **Authenticate** แล้วล็อกอิน Kling
    - ถ้าลง Blender MCP ด้วย (ไม่บังคับ แต่ผมแนะนำครับ): ใน Blender ไปที่ **Edit → Preferences → Add-ons** เปิด **MCP for Blender**
-     แล้วกด **N** ในหน้าจอ 3D → แท็บ **MCP for Blender** → **Start MCP Server**
+     แล้วกด **N** ในหน้าจอ 3D → แท็บ **MCP for Blender** → กด **Connect to MCP server** จนขึ้น **Connected on localhost:9876**
 
 **ใช้ Codex ก็ได้ครับ** clone repo แล้วเปิด Codex ในโฟลเดอร์นั้น Codex จะเห็น Skill ทันทีโดยไม่ต้องติดตั้ง
 (repo มีโฟลเดอร์ `.agents/skills/` ที่ Codex อ่านเอง) ถ้าอยากใช้ได้ทุกโฟลเดอร์ พิมพ์ `ติดตั้ง Skill นี้ให้หน่อย`
@@ -281,7 +281,7 @@ Skill นี้เป็นตัวสุดท้ายของชุด 4 �
 | อาการ | ทางแก้ |
 |---|---|
 | พิมพ์สั่งแล้ว Claude ไม่รู้จัก Skill | ปิด Claude Code ให้สนิทแล้วเปิดใหม่ครับ เพราะ Skill จะโหลดตอนเริ่ม session |
-| Claude บอกว่าต่อ Blender ไม่ได้ | ทำต่อได้ครับ สคริปต์รันแบบเบื้องหลังได้โดยไม่ต้องมี MCP แต่ถ้าอยากให้ Claude ดูฉากสดด้วย ให้เปิด add-on แล้วกด **Start MCP Server** (ขั้นที่ 0) |
+| Claude บอกว่าต่อ Blender ไม่ได้ | ทำต่อได้ครับ สคริปต์รันแบบเบื้องหลังได้โดยไม่ต้องมี MCP แต่ถ้าอยากให้ Claude ดูฉากสดด้วย ให้เปิด add-on แล้วกด **Connect to MCP server** จนขึ้น **Connected on localhost:9876** (ขั้นที่ 0) |
 | Kling ยังไม่ได้ล็อกอิน | พิมพ์ `/mcp` → **klingai** → **Authenticate** |
 | ภาพ AI ขยับมุมกล้องหรือเปลี่ยนวัสดุ | ส่ง Material ID map ไปด้วยทุกครั้งครับ แล้วตรวจเส้นแดงในขั้นที่ 5 |
 | ผิววัสดุดูเป็น CG / พลาสติก หรือลายบล็อกช่องลมเพี้ยน | ใช้ swatch วัสดุจริง และแนบภาพครอปจากภาพดินน้ำมันพร้อมบอกจำนวนก้อน (`references/swatches.md`) ครับ |

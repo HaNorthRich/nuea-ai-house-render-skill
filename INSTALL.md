@@ -84,6 +84,17 @@ Without git:
 
 The scripts run headless without it; with it, Claude can look at the scene live while choosing cameras. Run
 `claude mcp list`. A server running `mcp-for-blender` (or its old name `blender-mcp`) is already set up: keep it.
+
+- `claude` not found: common when the user has only the Claude desktop app. Its Code tab runs its own copy of
+  Claude Code and does not put `claude` on PATH. Do not stop. Ask the user, then install Claude Code's command line
+  with Anthropic's installer: macOS and Linux `curl -fsSL https://claude.ai/install.sh | bash`, Windows PowerShell `irm https://claude.ai/install.ps1 | iex` (from Git Bash:
+  `powershell -NoProfile -Command "irm https://claude.ai/install.ps1 | iex"`).
+  It lands in `~/.local/bin/claude` (Windows `%USERPROFILE%\.local\bin\claude.exe`). Still not found: use that
+  full path in place of `claude` in every command below, and ask the user before adding the folder to their user PATH (on Windows a user environment
+  variable: the desktop app does not read PowerShell profiles). The desktop Code tab also loads the servers that
+  `--scope user` writes to `~/.claude.json`, so the command below reaches it.
+  (https://code.claude.com/docs/en/troubleshoot-install, https://code.claude.com/docs/en/desktop)
+
 Otherwise ask, then (needs `uvx`: macOS `brew install uv`, others https://docs.astral.sh/uv/):
 
 ```bash
@@ -122,7 +133,10 @@ OUT="$HOME/nuea_render_sample" && SK="$HOME/.claude/skills/nuea-ai-house-render"
 ## 7. Hand over (**user**)
 
 1. If Blender MCP was added: in Blender, **Edit → Preferences → Add-ons**, enable **MCP for Blender**, press **N** in
-   the 3D viewport → **MCP for Blender** tab → **Start MCP Server**.
+   the 3D viewport → **MCP for Blender** tab → **Connect to MCP server** until the panel shows **Connected on localhost:9876** (add-ons before 2.3 call the
+   button **Start MCP Server**). Still **Not connected**: port 9876 is taken. Close every Blender window, open one,
+   keep only the MCP for Blender add-on enabled (if Higgsfield's Blender add-on is installed, turn off its **Enable MCP
+   control**), then connect again.
 2. Quit Claude Code (or Codex) completely and open it again: skills and MCP servers load when a session starts.
 3. If Kling was added: type `/mcp` → **klingai** → **Authenticate**, and log in to Kling. If Higgsfield was chosen:
    add the connector in claude.ai as in step 5, then ask Claude `เช็กเครดิต Higgsfield ของผม` (no credits are spent).
