@@ -41,7 +41,7 @@ IDE extension) or Codex, because it installs files and runs Blender. Claude Code
 | OS | Usual path |
 |---|---|
 | macOS | `/Applications/Blender.app/Contents/MacOS/Blender` |
-| Windows (Git Bash) | `/c/Program Files/Blender Foundation/Blender <version>/blender.exe`, or `where blender` |
+| Windows (Git Bash) | `/c/Program Files/Blender Foundation/Blender <version>/blender.exe` (the installer does not put Blender on the PATH, so `where blender` finds nothing: look in that folder) |
 | Linux | `command -v blender`; snap `/snap/bin/blender`; flatpak `flatpak run org.blender.Blender` |
 
 This guide calls that path BLENDER. If Blender is missing or older than 4.2, ask the user to install the current
@@ -54,6 +54,13 @@ release from https://www.blender.org/download/ and wait for them to say it is do
 Used to check AI images against the model and to look at clips. Run `ffmpeg -version`. If missing, ask, then install:
 macOS `brew install ffmpeg`, Windows `winget install --id=Gyan.FFmpeg -e`, Linux the distribution package (`sudo apt
 install ffmpeg`).
+
+Windows without `winget` (common on Windows 10): the user's yes above covers this route, so do not ask them to pick
+another one. Download
+`ffmpeg-release-essentials.zip` from https://www.gyan.dev/ffmpeg/builds/, check it against the SHA256 that page
+publishes for it, unzip it and move the folder inside to `~/.local/ffmpeg` (so `~/.local/ffmpeg/bin/ffmpeg.exe`
+exists). Ask, then add `%USERPROFILE%\.local\ffmpeg\bin` to the user's PATH (a user environment variable: the desktop
+app does not read shell profiles); until a new session, call `~/.local/ffmpeg/bin/ffmpeg` by its full path.
 
 - **Check:** `ffmpeg -version` prints a version.
 
@@ -83,8 +90,12 @@ Without git:
 ## 4. Blender MCP (optional, recommended)
 
 The scripts run headless without it; with it, Claude can look at the scene live while choosing cameras. Run
-`claude mcp list`. A server running `mcp-for-blender` (or its old name `blender-mcp`) is already set up: keep it.
+`claude mcp list`. A server running `mcp-for-blender` (or its old name `blender-mcp`), in any version, is already set
+up (nuea-ai-blender-house installs it): keep it and go to step 5. Do not run `install-addon` then: it would put another
+version of the Blender add-on over the one that server talks to.
 
+- A server named `blender` that runs anything else may be a different Blender MCP: ask the user whether to replace
+  it (`claude mcp remove blender --scope user`, then the commands below).
 - `claude` not found: common when the user has only the Claude desktop app. Its Code tab runs its own copy of
   Claude Code and does not put `claude` on PATH. Do not stop. Ask the user, then install Claude Code's command line
   with Anthropic's installer: macOS and Linux `curl -fsSL https://claude.ai/install.sh | bash`, Windows PowerShell `irm https://claude.ai/install.ps1 | iex` (from Git Bash:
@@ -98,10 +109,12 @@ The scripts run headless without it; with it, Claude can look at the scene live 
 Otherwise ask, then (needs `uvx`: macOS `brew install uv`, others https://docs.astral.sh/uv/):
 
 ```bash
-uvx mcp-for-blender@2.5.0 install-addon && claude mcp add --scope user blender "$(command -v uvx)" mcp-for-blender@2.5.0
+uvx mcp-for-blender install-addon && claude mcp add --scope user blender "$(command -v uvx)" mcp-for-blender
 ```
 
-- **Check:** `claude mcp list` lists `blender` running `mcp-for-blender@2.5.0`, or the user chose to skip it.
+On Windows, register the path that `where uvx` prints (a `C:\…\uvx.exe` path) instead of `$(command -v uvx)`.
+
+- **Check:** `claude mcp list` lists `blender` running `mcp-for-blender`, or the user chose to skip it.
 
 ## 5. Image route
 

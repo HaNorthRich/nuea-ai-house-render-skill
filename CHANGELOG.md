@@ -3,6 +3,11 @@
 มี git tag ตั้งแต่ v1.1.0 (`v1.1.0`, `v1.2.0`, …) · คอร์สหรือคลิปที่อยากให้ผลตรงกันเสมอ ให้ clone
 เวอร์ชันที่ระบุ เช่น `git clone --branch v1.2.0 https://github.com/HaNorthRich/nuea-ai-house-render-skill.git`
 
+## ยังไม่ติดแท็ก · 2026-12-17: แก้ตามผลทดสอบติดตั้งบน Windows 10
+
+- INSTALL.md ขั้น 4: เลิกล็อก `mcp-for-blender@2.5.0` · มี MCP blender อยู่แล้ว (จาก nuea-ai-blender-house) ข้ามทั้งขั้น ไม่รัน `install-addon` ทับ add-on รุ่นใหม่
+- INSTALL.md ขั้น 2: ไม่มี winget ลง ffmpeg จาก zip ของ gyan.dev ตรวจ SHA256 ไว้ที่ `~/.local/ffmpeg` · ขั้น 1: Blender บน Windows ไม่อยู่บน PATH
+
 ## 1.3.0 — 30 พ.ย. 2569
 
 ทาง Higgsfield และขั้นสรุปบ้าน (ทำงานต่อกับ Skill อื่นของ nuea.ai)
