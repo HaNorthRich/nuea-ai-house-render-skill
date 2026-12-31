@@ -56,7 +56,7 @@ world = bpy.data.worlds.new("World"); world.use_nodes = True; scene.world = worl
 next(n for n in world.node_tree.nodes if n.type == "BACKGROUND").inputs["Color"].default_value = (.6, .7, .85, 1)
 
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "sample_room.blend"))
-json.dump([{"id": "01_living", "eye": [W / 2, .35, 1.05], "look": [W / 2, D], "lens": 18}], open(os.path.join(OUT, "cameras.json"), "w"), indent=1)
+json.dump([{"id": "01_living", "eye": [W / 2, .35, 1.05], "look": [W / 2, D], "lens": 18}], open(os.path.join(OUT, "cameras.json"), "w", encoding="utf-8"), indent=1)
 json.dump({"cut_z": 2.5, "rooms": [{"id": "01_living", "name": "ห้องนั่งเล่น", "rect": [0, W, 0, D]}]},
           open(os.path.join(OUT, "rooms.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("SAMPLE DONE", OUT)

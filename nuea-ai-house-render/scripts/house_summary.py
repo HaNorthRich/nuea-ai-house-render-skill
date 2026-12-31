@@ -5,7 +5,7 @@
     python3 house_summary.py <house folder>          # the render project is <house>/<name>_render
     python3 house_summary.py --selftest
 
-Lists the house's files by kind (model, drawings, BOQ, images, clips), writes the render section of สรุปบ้าน.md
+Lists the house's files by kind (model, calculation, drawings, BOQ, images, clips), writes the render section of สรุปบ้าน.md
 through nuea_state.py (beside this script), prints the whole summary, and names what the folder lacks. It moves and
 deletes nothing: a file of this house that sits outside the folder is moved only by the user, or with their yes.
 """
@@ -20,6 +20,7 @@ import nuea_state  # noqa: E402
 
 KINDS = [   # (label, patterns under the house folder)
     ("โมเดล", ["*.blend", "ST[0-9][0-9]*_spec.md"]),
+    ("รายการคำนวณ", ["structure/*.xlsx", "structure/ตารางขนาด.md"]),   # nuea-ai-blender-house's, before the model is built
     ("แบบ", ["drawings/*.pdf", "drawings/**/*.pdf", "drawings/*.dwg"]),
     ("BOQ", ["boq/BOQ-*.xlsx", "boq/prices_*.csv"]),
     ("ภาพจริง", ["*_render/renders/*_real.png"]),
@@ -28,7 +29,7 @@ KINDS = [   # (label, patterns under the house folder)
 ]
 
 
-BACKUP = re.compile(r"\.bak-|\.pre_|\.blend\d+$")   # backup copies a skill keeps are not the house's files
+BACKUP = re.compile(r"\.bak-|\.pre_|\.blend\d+$|-เล่มเก่า(-\d+)?\.pdf$")   # backup copies a skill keeps are not the house's files, nor a set of drawings it put aside
 
 
 def inventory(house):
@@ -79,13 +80,15 @@ def main(argv):
 def selftest():
     with tempfile.TemporaryDirectory() as house:
         for rel in ("N-01.blend", "N-01.bak-20261130.blend", "N-01.pre_st12.blend", "ST01_ฐานราก_spec.md", "boq/BOQ-N01.xlsx", "boq/prices_20261124.csv",
+                    "structure/รายการคำนวณเบื้องต้น-N01.xlsx", "structure/ตารางขนาด.md", "structure/ผังเสาคาน.png", "drawings/N01-เล่มแบบ-เล่มเก่า.pdf", "drawings/N01-เล่มแบบ-เล่มเก่า-2.pdf",
                     "N-01_render/renders/01_living_real.png", "N-01_render/renders/01_living.mp4",
                     "N-01_render/walkthrough/media/01_living.mp4", "N-01_render/walkthrough/index.html"):
             os.makedirs(os.path.dirname(os.path.join(house, rel)) or house, exist_ok=True)
-            open(os.path.join(house, rel), "w").close()
+            open(os.path.join(house, rel), "w", encoding="utf-8").close()
         nuea_state.save(house, nuea_state.new("N-01", "บ้านเรียน N-01"))
         inv = inventory(house)
         assert inv["โมเดล"] == ["N-01.blend", "ST01_ฐานราก_spec.md"] and inv["แบบ"] == [] and len(inv["BOQ"]) == 2
+        assert [os.path.basename(f) for f in inv["รายการคำนวณ"]] == ["ตารางขนาด.md", "รายการคำนวณเบื้องต้น-N01.xlsx"], inv["รายการคำนวณ"]
         lines = lines_for(inv)
         assert lines[0] == "ภาพจริง 1 ภาพ · คลิป 1 คลิป · หน้าแผนที่ " + os.path.join("N-01_render", "walkthrough", "index.html"), lines[0]
         assert "ในโฟลเดอร์ · แบบ: ยังไม่มี" in lines

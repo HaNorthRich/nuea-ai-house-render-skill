@@ -27,7 +27,7 @@ cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
 size = max(max(xs) - min(xs), max(ys) - min(ys)) * 1.12  # square view with a small margin
 
 cut = SPEC.get("cut_z", 2.4)
-for o in scene.objects:  # whatever sits wholly above the cut casts no shadow on the plan either
+for o in list(scene.objects):  # whatever sits wholly above the cut casts no shadow on the plan either
     if o.type in {'MESH', 'CURVE'} and not o.hide_render:
         if min((o.matrix_world @ Vector(c)).z for c in o.bound_box) > cut:
             o.hide_render = True

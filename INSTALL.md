@@ -66,11 +66,16 @@ app does not read shell profiles); until a new session, call `~/.local/ffmpeg/bi
 
 ## 3. The skill
 
+Before an update or a first install, look for `~/.claude/skills/nuea-ai-draftcad/SKILL.md`. If it is there and has no line `Version Beta 2.0` (or newer), stop and tell
+the user that this DraftCAD is of another set, so the four skills are updated together, from the new set in the last lesson (7.6) of the
+course (https://course.nueaai.com/whats-new). If they are still in the middle of the course, they stay with the set they have.
+Where the skill is installed already, note its version, for the table at the end: `grep -m1 '^Version ' ~/.claude/skills/nuea-ai-house-render/SKILL.md` (nothing printed: older than 1.3.2).
+
 If `~/.claude/skills/nuea-ai-house-render` already exists, this is an update. Ask; on no, keep it and go to step 4. On
 yes, fetch first, then move the old copy out and copy the new one in, as one command:
 
 ```bash
-SRC="$(mktemp -d)" && git clone --depth 1 https://github.com/HaNorthRich/nuea-ai-house-render-skill.git "$SRC/repo" && mv ~/.claude/skills/nuea-ai-house-render ~/.claude/nuea-ai-house-render.bak-$(date +%Y%m%d%H%M%S) && cp -R "$SRC/repo/nuea-ai-house-render" ~/.claude/skills/
+SRC="$(mktemp -d)" && git clone --depth 1 https://github.com/HaNorthRich/nuea-ai-house-render-skill.git "$SRC/repo" && mkdir -p ~/.claude/skill-backups && mv ~/.claude/skills/nuea-ai-house-render ~/.claude/skill-backups/nuea-ai-house-render-$(date +%Y%m%d-%H%M%S) && cp -R "$SRC/repo/nuea-ai-house-render" ~/.claude/skills/
 ```
 
 A first install (with git):
@@ -85,7 +90,13 @@ Without git:
 [ ! -e ~/.claude/skills/nuea-ai-house-render ] && SRC="$(mktemp -d)" && curl -fsSL https://github.com/HaNorthRich/nuea-ai-house-render-skill/archive/refs/heads/main.tar.gz | tar -xz -C "$SRC" && mkdir -p ~/.claude/skills && cp -R "$SRC/nuea-ai-house-render-skill-main/nuea-ai-house-render" ~/.claude/skills/
 ```
 
-- **Check:** `head -3 ~/.claude/skills/nuea-ai-house-render/SKILL.md` shows `name: nuea-ai-house-render`.
+An update without git (the old copy is moved out only when the new one has arrived whole):
+
+```bash
+SRC="$(mktemp -d)" && curl -fsSL https://github.com/HaNorthRich/nuea-ai-house-render-skill/archive/refs/heads/main.tar.gz | tar -xz -C "$SRC" && NEW="$(ls -d "$SRC"/nuea-ai-house-render-skill-*/nuea-ai-house-render)" && [ -f "$NEW/SKILL.md" ] && mkdir -p ~/.claude/skill-backups && mv ~/.claude/skills/nuea-ai-house-render ~/.claude/skill-backups/nuea-ai-house-render-$(date +%Y%m%d-%H%M%S) && cp -R "$NEW" ~/.claude/skills/
+```
+
+- **Check:** `head -3 ~/.claude/skills/nuea-ai-house-render/SKILL.md` shows `name: nuea-ai-house-render`, and `grep -m1 '^Version ' ~/.claude/skills/nuea-ai-house-render/SKILL.md` the version now.
 
 ## 4. Blender MCP (optional, recommended)
 
@@ -112,7 +123,9 @@ Otherwise ask, then (needs `uvx`: macOS `brew install uv`, others https://docs.a
 uvx mcp-for-blender install-addon && claude mcp add --scope user blender "$(command -v uvx)" mcp-for-blender
 ```
 
-On Windows, register the path that `where uvx` prints (a `C:\…\uvx.exe` path) instead of `$(command -v uvx)`.
+On Windows, with the path that `where uvx` prints, and uv's cache outside AppData (inside the Claude desktop app the one there is
+locked: `os error 32`), all in one command:
+`export UV_CACHE_DIR="$(cygpath -m "$HOME")/.cache/uv" && uvx mcp-for-blender install-addon && claude mcp add --scope user blender -e UV_CACHE_DIR="$UV_CACHE_DIR" -- "<C:\…\uvx.exe>" mcp-for-blender`.
 
 - **Check:** `claude mcp list` lists `blender` running `mcp-for-blender`, or the user chose to skip it.
 

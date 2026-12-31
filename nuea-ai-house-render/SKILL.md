@@ -10,6 +10,8 @@ description: >-
 
 # nuea.ai House Render
 
+Version 1.3.2 (say it when the user asks which version they have; a copy with no such line is older).
+
 Turns a furnished Blender house into photoreal stills, 5 s clips and a game-style map page, without the AI moving the
 walls. Distilled from a real 9-stop house (Nov 2026); every rule in `references/` cost at least one wasted
 generation. Reply in the user's language; file and object names in English. Generated images are AI images: say so.
@@ -141,7 +143,7 @@ Hand over: the folder tree, one line per room (pass / what changed), and what is
 AI label, comparing against the plans before showing clients).
 
 ### 8. The house folder and its summary (the last step of the set)
-`python3 "<skill>/scripts/house_summary.py" "<house folder>"` lists the house's files by kind (model, drawings, BOQ,
+`python3 "<skill>/scripts/house_summary.py" "<house folder>"` lists the house's files by kind (model, calculation, drawings, BOQ,
 images, clips, the map page), writes this skill's part of `สรุปบ้าน.md` (`NS note`), prints the whole summary and
 names what the folder lacks. A file of this house that sits somewhere else (a clip left in Downloads, a drawing set in
 another folder) is moved into the house folder only with the user's yes. Then run

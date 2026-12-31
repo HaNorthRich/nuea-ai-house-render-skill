@@ -419,6 +419,9 @@ def selftest():
 USAGE = "usage: house_mark.py -- <project_dir> [<cameras.json>] [--floor Z]   or   house_mark.py -- --selftest"
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):   # a Windows console or pipe (cp874, cp1252) cannot print every sign used here
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     args, opt, scene = cli()
     if "--selftest" in args:
         selftest()
